@@ -1449,8 +1449,13 @@ function find_condition_quiet() {
 }
 function speculate() {
     find_condition();
-    if (fox_auto_flip()) { find_condition_quiet(); }
-    if (auto_reconcile()) { find_condition_quiet(); }
+    // 翻开 / 撤回要循环到稳定：撤回之后可能又有格子变成必定空白（之前被别的自动空格挡着）
+    for (var pre = 0; pre < 8; pre++) {
+        var pre_changed = false;
+        if (fox_auto_flip()) { find_condition_quiet(); pre_changed = true; }
+        if (auto_reconcile()) { find_condition_quiet(); pre_changed = true; }
+        if (!pre_changed) { break; }
+    }
     fox_overlay_update();
     validate_marks();
     if (sword_condition.length == 6) { art_apply('sword', sword_condition); } else { art_clear('sword'); }
