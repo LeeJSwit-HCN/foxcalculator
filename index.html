@@ -5,7 +5,7 @@
 	<meta charset="UTF-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>幻巧拼图小工具-HCN</title>
+	<title>幻巧拼图计算器-HCN</title>
 	<link rel="shortcut icon" href="./favicon.ico">
 	<script src="./js/jquery.js"></script>
 	<link rel="stylesheet" href="./css/bootstrap.min.css">
@@ -17,7 +17,8 @@
 <body>
 	<nav class="navbar navbar-expand-lg bg-dark navbar-dark">
 		<div class="container">
-			<a href="http://hcn_lee.gitee.io/summerendffxiv.club-foxcalculator/" class="navbar-brand">幻巧拼图小工具</a>
+			<a href="https://leejswit-hcn.github.io/foxcalculator/" class="navbar-brand">幻巧拼图计算器</a>
+			<button type="button" id="pipbtn" hidden>浮窗</button>
 		</div>
 	</nav>
 
@@ -28,8 +29,8 @@
 					<div class="contsiner-fluid">
 						<div class="contsiner-fluid">
 							<div class="row">
-								<div class="col-md-3 col-lg-3"></div>
-								<div id="deadcell_col" style="background-color: #0D6EFD;"
+								<div class="col-md-3 col-lg-3" id="modespacer"></div>
+								<div id="deadcell_col" 
 									class="col-2 col-md-1 col-lg-1 border rounded-start">
 									<div class="form-check text-light text-nowrap">
 										<input type="radio" class="form-check-input" id="menuitemdeadcell"
@@ -37,7 +38,7 @@
 										<label class="form-check-label" for="menuitemdeadcell">固定</label>
 									</div>
 								</div>
-								<div id="sword_col" style="background-color: black;"
+								<div id="sword_col" 
 									class="col-2 col-md-1 col-lg-1 border">
 									<div class="form-check text-light text-nowrap">
 										<input type="radio" class="form-check-input" id="menuitesword" name="optradio"
@@ -45,7 +46,7 @@
 										<label class="form-check-label" for="menuitesword">双剑</label>
 									</div>
 								</div>
-								<div id="box_col" style="background-color: black;"
+								<div id="box_col" 
 									class="col-2 col-md-1 col-lg-1 border">
 									<div class="form-check text-light text-nowrap">
 										<input type="radio" class="form-check-input" id="menuitebox" name="optradio"
@@ -53,7 +54,7 @@
 										<label class="form-check-label" for="menuitebox">宝箱</label>
 									</div>
 								</div>
-								<div id="miss_col" style="background-color: black;"
+								<div id="miss_col" 
 									class="col-2 col-md-1 col-lg-1 border">
 									<div class="form-check text-light text-nowrap">
 										<input type="radio" class="form-check-input" id="menuitemmiss" name="optradio"
@@ -61,7 +62,7 @@
 										<label class="form-check-label" for="menuitemmiss">空格</label>
 									</div>
 								</div>
-								<div id="fox_col" style="background-color: black;"
+								<div id="fox_col" 
 									class="col-2 col-md-1 col-lg-1 border">
 									<div class="form-check text-light text-nowrap">
 										<input type="radio" class="form-check-input" id="menuitefox" name="optradio"
@@ -69,19 +70,15 @@
 										<label class="form-check-label" for="menuitefox">宗长</label>
 									</div>
 								</div>
-								<div id="clear_col" style="background-color: black;"
+								<div id="clear_col" 
 									class="col-2 col-md-1 col-lg-1 border rounded-end">
-									<div class="form-check text-light text-nowrap">
-										<input type="radio" class="form-check-input" id="menuiteclear" name="optradio"
-											onclick="mode_update(this.value)" value="clear">
-										<label class="form-check-label" for="menuiteclear">清除</label>
-									</div>
+									<button type="button" id="undobtn" class="btn" onclick="undo_step()">上一步</button>
 								</div>
 							</div>
 						</div>
 						<div class="container-fluid text-nowrap p-2">
 							<div class="row">
-								<div class="col-1 col-sm-1 col-md-2 col-lg-1"></div>
+								<div class="col-1 col-sm-1 col-md-2 col-lg-1" id="progspacer1"></div>
 								<div class="col-3">
 									<div class="progress">
 										<div id="progress-deadcell" class="progress-bar bg-warning active"
@@ -89,7 +86,7 @@
 										</div>
 									</div>
 								</div>
-								<div class="col-1"></div>
+								<div class="col-1" id="progspacer2"></div>
 								<div class="col-6 col-sm-6 col-md-4 col-lg-6">
 									<div class="progress">
 										<div id="progress-step" class="progress-bar active" role="progressbar"
@@ -102,130 +99,130 @@
 						<div class="container-fluid text-nowrap" id="wrpper">
 							<div style="height: 15.83333%; width: 100%;" class="col-">
 								<button id="11"
-									style="background-color: black; border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black; border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="12"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="13"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="14"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="15"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="16"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 							</div>
 							<div style="height: 15.83333%; width: 100%;" class="col-">
 								<button id="21"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="22"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="23"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn " onclick=Livelistening(id)></button>
 								<button id="24"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="25"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn " onclick=Livelistening(id)></button>
 								<button id="26"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 							</div>
 							<div style="height: 15.83333%; width: 100%;" class="col-">
 								<button id="31"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="32"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="33"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="34"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="35"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn " onclick=Livelistening(id)></button>
 								<button id="36"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 							</div>
 							<div style="height: 15.83333%; width: 100%;" class="col-">
 								<button id="41"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="42"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn " onclick=Livelistening(id)></button>
 								<button id="43"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="44"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn " onclick=Livelistening(id)></button>
 								<button id="45"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="46"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn " onclick=Livelistening(id)></button>
 							</div>
 							<div style="height: 15.83333%; width: 100%;" class="col-">
 								<button id="51"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="52"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn " onclick=Livelistening(id)></button>
 								<button id="53"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="54"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="55"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="56"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 							</div>
 							<div style="height: 15.83333%; width: 100%;" class="col-">
 								<button id="61"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="62"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="63"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="64"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="65"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 								<button id="66"
-									style="background-color: black;border-color: white; height: 100%; width: 15.83333%;"
+									style="background-color: black;border-color: black;"
 									class="btn" onclick=Livelistening(id)></button>
 							</div>
 						</div>
 						<div class="container-fluid text-nowrap">
 							<div class="row">
-								<div class="col-9"></div>
-								<div class="col-1">
-									<button class="btn btn-success" onclick=reset()>重置</button>
+								<div class="col-9" id="resetspacer"></div>
+								<div class="col-1" id="resetwrap">
+									<button class="btn btn-success" id="resetbtn" onclick=reset()>重置</button>
 								</div>
 							</div>
 						</div>
@@ -234,39 +231,49 @@
 
 				<div class="col-lg p-2">
 					<div class="container">
-						<div class="card">
+						<div class="card help">
 							<div class="card-body">
-								<h5 class="card-title">选点思路</h5>
-								<p class="card-text">
-									1.主要逻辑:避免选空<br />
-									2.如果这张拼图不可能出现宗长，直接拿保底<br />
-									3.第一场:一定一定要拿双剑，不然白忙活<br />
-									4.第二场:可以不要双剑，赌宗长，拿宝箱<br />
-									5.亮黄色的边框为推荐选点，只是按统计数据中出现频率较高的点标记的，并不代表其他点就不能选<br />
-									<br />
-									注意：<br />
-									宗长的出现本身是有概率的<br />
-									即使图中出现宗长，也不代表游戏里一定会出现宗长<br />
-									<br />
-									数据来源：<br />
-									《绝杀宗长 Faux Hollows Foxes》所有人：静坐听风语<br />
-									<br />
-									反馈：<br />
-                                    欢迎来GitHub提issue<br />   
-								</p>
-								<a href="https://docs.qq.com/sheet/DS3dSWnlEdWZxWFls?tab=BB08J3" target="_blank"
-									class="btn btn-primary">查看原版Excel</a>
-								<a href="https://www.bilibili.com/video/BV1FEWCzYEps/" target="_blank"
-									class="btn btn-primary">B站教程(不是我做的)</a>
-                                				<br /><br />
-                                				<a href="https://github.com/LeeJSwit-HCN/foxcalculator" target="_blank" class="btn btn-success">开源地址</a>
+								<div class="help-head">
+									<h5 class="card-title">使用说明</h5>
+									<a class="help-wiki" href="https://ff14.huijiwiki.com/wiki/%E5%B9%BB%E5%B7%A7%E6%8B%BC%E5%9B%BE" target="_blank" rel="noopener">幻巧拼图说明</a>
+								</div>
+								<h6 class="help-h">颜色说明</h6>
+								<ul class="legend">
+									<li><i class="sw sw-y"></i><b>黄色光圈</b><span>推荐翻的格子（统计频率最高，最不易选空）</span></li>
+									<li><i class="sw sw-b"></i><b>蓝色光圈</b><span>双剑可能出现的位置</span></li>
+									<li><i class="sw sw-p"></i><b>粉色光圈</b><span>宝箱可能出现的位置</span></li>
+									<li><i class="sw sw-v"></i><b>粉蓝光圈</b><span>双剑和宝箱都可能的位置</span></li>
+									<li><i class="sw sw-f"></i><b>宗长格</b><span>宗长可能出现的位置（目击宗长）</span></li>
+									<li><i class="sw sw-x"></i><b>空格 / 宗长</b><span>只可能是空格或宗长，不推荐去赌</span></li>
+								</ul>
+								<h6 class="help-h">选点思路</h6>
+								<p class="help-lead">避免选空，建议优先翻开黄色光圈的推荐格子。</p>
+								<ol class="steps">
+									<li>先标出固定的格子</li>
+									<li>按黄色光圈去游戏里翻</li>
+									<li>翻出图案的一角，就在上方选对应类型（双剑 / 宝箱 / 空格）标上去</li>
+									<li>双剑和宝箱都标完后，宗长格就是宗长可能出现的位置</li>
+									<li>第一局必翻双剑，如果出现宗长则优先赌宗长，如果没有宗长则去拿宝箱</li>
+									<li>第二局可以不选双剑，步数留给宝箱和宗长。这局不出宗长，就拿保底（双剑 + 宝箱）收工</li>
+								</ol>
+								<h6 class="help-h">注意</h6>
+								<p class="note">宗长的出现本身是有概率的<br />即使图中出现宗长，也不代表游戏里一定会出现宗长</p>
+								<div class="meta">
+									<p><b>数据来源</b>《绝杀宗长 Faux Hollows Foxes》所有人：静坐听风语</p>
+									<p><b>反馈</b><a class="btn" href="https://github.com/LeeJSwit-HCN/foxcalculator/issues/new/choose" target="_blank" rel="noopener">去 GitHub 提 issue</a></p>
+								</div>
+								<div class="links">
+									<a class="btn" href="https://docs.qq.com/sheet/DS3dSWnlEdWZxWFls?tab=BB08J3" target="_blank" rel="noopener">查看原版Excel</a>
+									<a class="btn" href="https://www.bilibili.com/video/BV1FEWCzYEps/" target="_blank" rel="noopener">B站教程(不是我做的)</a>
+									<a class="btn" href="https://github.com/LeeJSwit-HCN/foxcalculator" target="_blank" rel="noopener">开源地址</a>
+								</div>
 							</div>
-							<div class="card-body">
+							<div class="card-body foot">
 								<span>本站总访问量：</span>
-								<img src="https://www.easycounter.com/counter.php?leejswit" border="0" alt="Web Counter"></a>
+								<img src="https://www.easycounter.com/counter.php?leejswit" border="0" alt="Web Counter">
 							</div>
 						</div>
-					</div>		
+					</div>
 				</div>
 			</div>
 		</div>
