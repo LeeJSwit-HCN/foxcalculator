@@ -328,7 +328,8 @@ function fox_ready() {
 }
 function increment() {
     var bar_step = document.getElementById('progress-step');
-    var done = Math.min(sword_num + box_num, 10);   // 已标的双剑 + 宝箱格数（含自动补全）
+    var box_known = box_settled() ? 4 : box_num;   // 宝箱位置已确定就按 4 格算（图案已经画出来了）
+    var done = Math.min(sword_num + box_known, 10);   // 已标的双剑 + 宝箱格数（含自动补全）
     bar_step.style.width = done * 10 + '%';
     bar_step.parentElement.parentElement.setAttribute('data-text', fox_ready() ? '宗长结果' : done + '/10');
     var bar_dead = document.getElementById('progress-deadcell');
@@ -1305,7 +1306,7 @@ function tip_yellow(id) {
 function ring_paint() {
     var rp = fox_possible;
     if (!rp) { return; }
-    var placing_box = mode_value == 'box' && box_num > 0 && box_num < 4;   // 正在摆宝箱：先不画双剑圈，皆可的格子只画粉圈
+    var placing_box = mode_value == 'box' && box_num > 0 && box_num < 4 && !box_settled();   // 正在摆宝箱（位置还没确定）：先不画双剑圈，皆可的格子只画粉圈
     var useSword = sword_condition.length != 6 && !placing_box;
     var boxPainted = box_settled() && sword_condition.length == 6;
     var useBox = !boxPainted && !(box_settled() && box_num > 0);
@@ -1316,6 +1317,7 @@ function ring_paint() {
             var sw = useSword && !!rp.sword[id];
             var bx = useBox && !!rp.box[id];
             if (!sw && !bx) { continue; }
+            if (matrix[id] != '') { continue; }   // 已标过的格子不画光圈
             var el = document.getElementById(id);
             var bc = (el.style.borderColor || '').replace(/\s+/g, '');
             if (bc.indexOf('255,255,0') >= 0 || bc.indexOf('#ffff00') >= 0) { continue; }   // 黄色推荐格不让光圈盖掉
@@ -1356,12 +1358,13 @@ function ring_repaint() {
     tip_sync();
 }
 function fox_paint_safe(fn) {
-    // 规则画出的宗长格不该盖掉玩家已经标过的格子（空格 / 固定位 / 双剑 / 宝箱）
+    // 规则画出的宗长格不盖掉玩家已标的固定位 / 双剑 / 宝箱；手动标的空格允许被宗长结果覆盖
     var saved = [];
     for (var i = 1; i <= 6; i++) {
         for (var j = 1; j <= 6; j++) {
             var id = (i * 10 + j).toString();
-            if (matrix[id] != '' && matrix[id] != 'fox') {
+            var manual_miss = matrix[id] == 'miss' && !auto_marks[id];
+            if (matrix[id] != '' && matrix[id] != 'fox' && !manual_miss) {
                 saved.push({ id: id, bg: document.getElementById(id).style.backgroundColor });
             }
         }
@@ -1585,8 +1588,9 @@ function reset() {
     progressBar_step.innerText = '';
     var progressBar_deadcell = document.getElementById('progress-deadcell');
     progressBar_deadcell.style.width = 0 + '%';
-    progressBar_deadcell.innerText = ''; increment();
+    progressBar_deadcell.innerText = '';
     find_condition();   // 重置后把候选重算一遍，避免候选停在空数组
+    increment();        // 进度要读重算后的候选，顺序不能反
     mode_update(mode_value);
     art_sync();
     tip_sync();
@@ -1818,7 +1822,10 @@ function Livelistening_core(id) {
         if (step < 10) {
             document.getElementById(id).style.backgroundColor = "white";
             // 10 步正好够标完双剑 6 格 + 宝箱 4 格；标了空格就凑不齐
-            if (10 - (step + 1) < (6 - sword_num) + (4 - box_num)) {
+            // 位置已确定的部分不用玩家再标（和进度条同一口径）
+            var sword_need = sword_condition.length == 6 ? 0 : 6 - sword_num;
+            var box_need = box_settled() ? 0 : 4 - box_num;
+            if (10 - (step + 1) < sword_need + box_need) {
                 commonUtil.message('已标空格：剩余步数不够同时标完双剑和宝箱，会少一个', 'warning');
             }
         } else { commonUtil.message('已经用完所有次数', 'danger'); }
