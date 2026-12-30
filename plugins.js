@@ -1045,7 +1045,8 @@ function fox_scan() {
             for (var j = 0; j < table[i].fox.length; j++) { fox_cells[table[i].fox[j]] = true; }
         }
     }
-    if (fit == 0) { return null; }
+    // 没有命中的组合 = 当前摆法没有宗长数据（这局不会有宗长）：仍要返回扫描结果（宗长集合为空），否则必定空白算不出来、已翻开的空格还会被撤回
+    if (fit == 0) { return { possible: pairs.possible, sword: pairs.sword, box: pairs.box, fox: {} }; }
     return { possible: pairs.possible, sword: pairs.sword, box: pairs.box, fox: fox_cells };
 }
 
@@ -1286,7 +1287,7 @@ function tip_sync() {
             if (c.indexOf('0, 123, 255') >= 0) { gl = 'rgba(0,123,255,.9)'; b = '0.8'; s = '0.2'; }
             else if (c.indexOf('224, 106, 106') >= 0) { gl = 'rgba(224,106,106,.9)'; b = '0.8'; s = '0.2'; }
             else if (c.indexOf('105, 95, 235') >= 0) { both = true; }   // 粉蓝渐变圈：整圈（外沿实、向内淡出的半透明晕）都交给 .is-both::after
-            else if (c.indexOf('255, 255, 0') >= 0) { gl = 'rgba(255,235,60,1)'; b = '0.8'; s = '0.2'; }
+            else if (c.indexOf('255, 255, 0') >= 0) { gl = 'rgba(74,222,128,1)'; b = '0.8'; s = '0.2'; }   // 推荐格：标记色仍是黄色（边框色被 !important 盖掉），视觉上用绿色
             if (el.style.getPropertyValue('--gl') != gl) { el.style.setProperty('--gl', gl); }
             if (both != el.classList.contains('is-both')) { el.classList.toggle('is-both', both); }
             if (el.style.getPropertyValue('--gl-b') != b) { el.style.setProperty('--gl-b', b); }

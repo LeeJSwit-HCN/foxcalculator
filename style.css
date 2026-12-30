@@ -104,6 +104,11 @@ section.p-2 {
 	transition: filter .14s ease, transform .1s ease;
 }
 
+/* 光圈兜底：不支持 cqw 的旧浏览器用纯 px 粗细（与手机上的实际取值一致） */
+#wrpper .btn::before {
+	box-shadow: inset 0 0 0 2px var(--gl, transparent), inset 0 0 3px 1px var(--gl, transparent);
+}
+
 #wrpper .btn::before {
 	content: '';
 	position: absolute;
@@ -115,7 +120,7 @@ section.p-2 {
 	background-image: linear-gradient(var(--tint, transparent), var(--tint, transparent)), var(--tile, none);
 	background-size: 100% 100%;
 	border-radius: 7.6%;
-	box-shadow: inset 0 0 calc(var(--gl-b, 0) * 1cqw) calc(var(--gl-s, 0) * 1cqw) var(--gl, transparent);
+	box-shadow: inset 0 0 0 max(calc(var(--gl-s, 0) * 1cqw), 2px) var(--gl, transparent), inset 0 0 max(calc(var(--gl-b, 0) * 1cqw), 3px) max(calc(var(--gl-s, 0) * 1cqw), 1px) var(--gl, transparent);
 	pointer-events: none;
 }
 
@@ -138,21 +143,35 @@ section.p-2 {
 	opacity: 1;
 }
 
+/* 粉蓝光圈遮罩兜底：不支持 cqw 的旧浏览器用纯 px 遮罩（与手机上的实际取值一致） */
+#wrpper .btn.is-both:not(.art)::after {
+	-webkit-mask:
+		linear-gradient(to bottom, #000 0, #000 1.5px, transparent 5px) top / 100% 5px no-repeat,
+		linear-gradient(to top, #000 0, #000 1.5px, transparent 5px) bottom / 100% 5px no-repeat,
+		linear-gradient(to right, #000 0, #000 1.5px, transparent 5px) left / 5px 100% no-repeat,
+		linear-gradient(to left, #000 0, #000 1.5px, transparent 5px) right / 5px 100% no-repeat;
+	mask:
+		linear-gradient(to bottom, #000 0, #000 1.5px, transparent 5px) top / 100% 5px no-repeat,
+		linear-gradient(to top, #000 0, #000 1.5px, transparent 5px) bottom / 100% 5px no-repeat,
+		linear-gradient(to right, #000 0, #000 1.5px, transparent 5px) left / 5px 100% no-repeat,
+		linear-gradient(to left, #000 0, #000 1.5px, transparent 5px) right / 5px 100% no-repeat;
+}
+
 /* 粉蓝光圈：双剑和宝箱都可能，整圈是粉→蓝的斜向渐变，只留边框那一圈 */
 #wrpper .btn.is-both:not(.art)::after {
 	background-image: linear-gradient(135deg, rgba(208, 113, 113, .95) 0 5%, rgba(189, 118, 157, .95) 15%, rgba(157, 129, 193, .95) 50%, rgba(115, 127, 215, .95) 85%, rgba(20, 119, 224, .95) 95% 100%);
 	opacity: 1;
 	/* 四条边各一条向内淡出的遮罩：外沿实，往里渐隐成半透明 */
 	-webkit-mask:
-		linear-gradient(to bottom, #000 0, #000 .2cqw, transparent .8cqw) top / 100% .8cqw no-repeat,
-		linear-gradient(to top, #000 0, #000 .2cqw, transparent .8cqw) bottom / 100% .8cqw no-repeat,
-		linear-gradient(to right, #000 0, #000 .2cqw, transparent .8cqw) left / .8cqw 100% no-repeat,
-		linear-gradient(to left, #000 0, #000 .2cqw, transparent .8cqw) right / .8cqw 100% no-repeat;
+		linear-gradient(to bottom, #000 0, #000 max(.2cqw, 1.5px), transparent max(.8cqw, 5px)) top / 100% max(.8cqw, 5px) no-repeat,
+		linear-gradient(to top, #000 0, #000 max(.2cqw, 1.5px), transparent max(.8cqw, 5px)) bottom / 100% max(.8cqw, 5px) no-repeat,
+		linear-gradient(to right, #000 0, #000 max(.2cqw, 1.5px), transparent max(.8cqw, 5px)) left / max(.8cqw, 5px) 100% no-repeat,
+		linear-gradient(to left, #000 0, #000 max(.2cqw, 1.5px), transparent max(.8cqw, 5px)) right / max(.8cqw, 5px) 100% no-repeat;
 	mask:
-		linear-gradient(to bottom, #000 0, #000 .2cqw, transparent .8cqw) top / 100% .8cqw no-repeat,
-		linear-gradient(to top, #000 0, #000 .2cqw, transparent .8cqw) bottom / 100% .8cqw no-repeat,
-		linear-gradient(to right, #000 0, #000 .2cqw, transparent .8cqw) left / .8cqw 100% no-repeat,
-		linear-gradient(to left, #000 0, #000 .2cqw, transparent .8cqw) right / .8cqw 100% no-repeat;
+		linear-gradient(to bottom, #000 0, #000 max(.2cqw, 1.5px), transparent max(.8cqw, 5px)) top / 100% max(.8cqw, 5px) no-repeat,
+		linear-gradient(to top, #000 0, #000 max(.2cqw, 1.5px), transparent max(.8cqw, 5px)) bottom / 100% max(.8cqw, 5px) no-repeat,
+		linear-gradient(to right, #000 0, #000 max(.2cqw, 1.5px), transparent max(.8cqw, 5px)) left / max(.8cqw, 5px) 100% no-repeat,
+		linear-gradient(to left, #000 0, #000 max(.2cqw, 1.5px), transparent max(.8cqw, 5px)) right / max(.8cqw, 5px) 100% no-repeat;
 }
 
 #wrpper .btn.noanim::after {
@@ -632,7 +651,7 @@ section.p-2 {
 }
 
 .sw-y {
-	box-shadow: inset 0 0 4px 1px rgba(255, 235, 60, 1);
+	box-shadow: inset 0 0 4px 1px rgba(74, 222, 128, 1);
 }
 
 .sw-b {
@@ -1309,6 +1328,27 @@ section.p-2 {
 
 #pipbtn[hidden] {
 	display: none;
+}
+
+/* ===== 移动端视口：地址栏可见时棋盘也不被挤出屏幕；不支持 svh 的旧浏览器沿用上面的 vh ===== */
+@supports (height: 100svh) {
+	:root {
+		--board: min(92vw, max(240px, calc(100svh - 150px)), 640px);
+	}
+}
+
+@media screen and (max-height: 520px) and (orientation: landscape) {
+	@supports (height: 100svh) {
+		:root {
+			--board: min(92vw, max(200px, calc(100svh - 90px)), 640px);
+		}
+	}
+}
+
+/* 连点棋盘不再触发双击缩放与点击延迟（双指缩放照常） */
+#wrpper,
+#wrpper .btn {
+	touch-action: manipulation;
 }
 
 /* 重做按钮：与重置同款描边按钮，容器本身不再画边框 */
