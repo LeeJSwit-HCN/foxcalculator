@@ -6,7 +6,7 @@
 
 [English](README_en.md) · [玩法规则见灰机 Wiki](https://ff14.huijiwiki.com/wiki/%E5%B9%BB%E5%B7%A7%E6%8B%BC%E5%9B%BE)
 
-![页面截图](img/screenshot.png)
+![页面截图](md/screenshot.png)
 
 ## 设计思路
 

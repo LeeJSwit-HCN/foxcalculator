@@ -1,22 +1,2 @@
-# 已转成 WebP 的原始贴图：本地保留，不提交
-img/box1.png
-img/box2.png
-img/box3.png
-img/box4.png
-img/cover.png
-img/empty.png
-img/fox.png
-img/foxempty.png
-img/sh1.png
-img/sh2.png
-img/sh3.png
-img/sh4.png
-img/sh5.png
-img/sh6.png
-img/stone.png
-img/sv1.png
-img/sv2.png
-img/sv3.png
-img/sv4.png
-img/sv5.png
-img/sv6.png
+# 已转成 WebP 的原始贴图：本地保留，不提交（截图在 md/，不受影响）
+img/*.png

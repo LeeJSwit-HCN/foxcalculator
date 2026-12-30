@@ -6,7 +6,7 @@ Online: <https://leejswit-hcn.github.io/foxcalculator/>
 
 [简体中文](README.md) · [Gameplay rules on ConsoleGamesWiki](https://ffxiv.consolegameswiki.com/wiki/Faux_Hollows)
 
-![Screenshot](img/screenshot.png)
+![Screenshot](md/screenshot.png)
 
 ## Design Notes
 
