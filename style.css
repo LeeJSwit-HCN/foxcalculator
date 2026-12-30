@@ -726,6 +726,25 @@ section.p-2 {
 	text-wrap: pretty;
 }
 
+.note {
+	margin-top: 20px;
+}
+
+.note b {
+	display: block;
+	margin-bottom: 5px;
+	font-weight: 600;
+	color: #ececf1;
+	letter-spacing: .05em;
+}
+
+.note .src {
+	display: block;
+	margin-top: 7px;
+	font-size: 12.5px;
+	color: #9696a1;
+}
+
 .meta {
 	margin-top: 18px;
 	padding-top: 13px;
