@@ -1320,6 +1320,107 @@ section.p-2 {
 	}
 }
 
+/* ===== 语言切换按钮 ===== */
+.nav-tools {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.langbtn {
+	padding: 5px 12px;
+	font-size: 13px;
+	line-height: 1.4;
+	color: #d5d5dc;
+	background: transparent;
+	border: 1px solid #2f2f36;
+	border-radius: 8px;
+	cursor: pointer;
+	white-space: nowrap;
+	text-decoration: none;
+	transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.langbtn:hover {
+	background: #1c1c21;
+	border-color: #45454e;
+	color: #fff;
+}
+
+.langbtn:focus-visible {
+	outline: 2px solid #8ab4ff;
+	outline-offset: 2px;
+}
+
+.langbtn b {
+	font-weight: 600;
+	color: #fff;
+}
+
+html[lang="en"] #progspacer1 + div::before {
+	content: 'Blocked';
+}
+
+html[lang="en"] #progspacer2 + div::before {
+	content: 'Progress';
+}
+
+html[lang="en"] .legend li {
+	grid-template-columns: 18px 7.2em 1fr;
+}
+
+/* 英文模式栏在窄屏上标签更长：缩小字号与按钮内边距，避免挤在一起 */
+@media screen and (max-width: 480px), screen and (max-height: 520px) and (orientation: landscape) {
+	html[lang="en"] #clear_col .form-check-label,
+	html[lang="en"] #resetbtn,
+	html[lang="en"] #undobtn {
+		padding-left: 7px;
+		padding-right: 7px;
+		font-size: 13px;
+	}
+
+	html[lang="en"] #deadcell_col .form-check-label,
+	html[lang="en"] #sword_col .form-check-label,
+	html[lang="en"] #box_col .form-check-label,
+	html[lang="en"] #miss_col .form-check-label,
+	html[lang="en"] #fox_col .form-check-label {
+		padding-left: 1px;
+		padding-right: 1px;
+		font-size: 12px;
+		letter-spacing: 0;
+	}
+}
+
+/* 导航栏：品牌名过长时截断，不把右侧按钮挤到下一行 */
+nav.navbar .container {
+	flex-wrap: nowrap;
+}
+
+nav.navbar .navbar-brand {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.nav-tools {
+	flex-shrink: 0;
+}
+
+.brand-short {
+	display: none;
+}
+
+@media screen and (max-width: 480px) {
+	html[lang="en"] .brand-full {
+		display: none;
+	}
+
+	html[lang="en"] .brand-short {
+		display: inline;
+	}
+}
+
 /* ===== 画中画按钮（仅在支持 Document Picture-in-Picture 时由脚本显示） ===== */
 #pipbtn {
 	padding: 5px 12px;

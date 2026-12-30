@@ -1,4 +1,64 @@
 let mode_value = 'deadcell';
+
+/* ===== 多语言：<html lang="en"> 时用英文文案 ===== */
+var LANG = (typeof document !== 'undefined' && document.documentElement && /^en\b/i.test(document.documentElement.lang || '')) ? 'en' : 'zh';
+var I18N = {
+    zh: {
+        close: '关闭',
+        fox_result: '宗长结果',
+        fixed_done: '固定点完成',
+        fixed_err: '固定位错误,请仔细核对',
+        no_fox_here: '这个位置不可能出现宗长',
+        no_undo: '没有可以退回的步骤',
+        not_fixed: '这个位置不可能是固定位',
+        more_cands: '还有 {n} 种可能，再标 1 个固定位就能确定',
+        sword_shape: '双剑不可能摆成这样：已标的格子凑不出 3×2 或 2×3 的形状',
+        miss_blocks_sword: '空格不可能出现在这些位置：标了之后双剑就摆不下了',
+        sword_no_fit: '按现在的标记，双剑已经摆不下了，请核对固定位和宝箱',
+        box_shape: '宝箱不可能摆成这样：已标的格子凑不出 2×2 的形状',
+        miss_blocks_box: '空格不可能出现在这些位置：标了之后宝箱就摆不下了',
+        box_no_fit: '按现在的标记，宝箱已经摆不下了，请核对固定位和双剑',
+        fixed_max: '固定位最多有5个',
+        no_moves: '已经用完所有次数',
+        sword_max: '双剑位最多有6个',
+        box_max: '宝箱位最多有4个',
+        fox_max: '宗长最多有1个',
+        pick_fixed: '建议先选固定位',
+        miss_warn: '已标空格：剩余步数不够同时标完双剑和宝箱，会少一个',
+        pip_open: '浮窗',
+        pip_close: '关闭浮窗',
+        app_title: '幻巧拼图计算器',
+        pip_fail: '画中画打开失败：'
+    },
+    en: {
+        close: 'Close',
+        fox_result: 'Fox result',
+        fixed_done: 'Blocked panels done',
+        fixed_err: 'That is not a valid blocked panel, please double-check',
+        no_fox_here: 'The fox cannot be at this panel',
+        no_undo: 'Nothing to undo',
+        not_fixed: 'A blocked panel cannot be here',
+        more_cands: 'Still {n} patterns possible — mark one more blocked panel to pin it down',
+        sword_shape: 'The swords cannot be placed like this: the marked panels do not form a 3×2 or 2×3 shape',
+        miss_blocks_sword: 'Empty panels cannot be at these positions: the swords would no longer fit',
+        sword_no_fit: 'The swords no longer fit with the current marks, check the blocked panels and the chest',
+        box_shape: 'The chest cannot be placed like this: the marked panels do not form a 2×2 shape',
+        miss_blocks_box: 'Empty panels cannot be at these positions: the chest would no longer fit',
+        box_no_fit: 'The chest no longer fits with the current marks, check the blocked panels and the swords',
+        fixed_max: 'There are at most 5 blocked panels',
+        no_moves: 'All attempts are used up',
+        sword_max: 'There are at most 6 sword panels',
+        box_max: 'There are at most 4 chest panels',
+        fox_max: 'There is at most 1 fox',
+        pick_fixed: 'Mark the blocked panels first',
+        miss_warn: 'Empty panel marked: not enough attempts left to finish both the swords and the chest, you will be one short',
+        pip_open: 'Float',
+        pip_close: 'Close float',
+        app_title: 'Faux Hollows Calculator',
+        pip_fail: 'Could not open the floating window: '
+    }
+};
+function tr(key) { return (I18N[LANG] && I18N[LANG][key]) || I18N.zh[key]; }
 let step = 0;
 let deadcell_num = 0;
 let miss_num = 0;
@@ -272,7 +332,7 @@ var commonUtil = {
         var close = document.createElement('button');
         close.type = 'button';
         close.className = 'msg-close';
-        close.setAttribute('aria-label', '关闭');
+        close.setAttribute('aria-label', tr('close'));
         close.textContent = '×';
         close.onclick = function () { commonUtil.drop(el); };
         el.appendChild(icon);
@@ -331,10 +391,10 @@ function increment() {
     var box_known = box_settled() ? 4 : box_num;   // 宝箱位置已确定就按 4 格算（图案已经画出来了）
     var done = Math.min(sword_num + box_known, 10);   // 已标的双剑 + 宝箱格数（含自动补全）
     bar_step.style.width = done * 10 + '%';
-    bar_step.parentElement.parentElement.setAttribute('data-text', fox_ready() ? '宗长结果' : done + '/10');
+    bar_step.parentElement.parentElement.setAttribute('data-text', fox_ready() ? tr('fox_result') : done + '/10');
     var bar_dead = document.getElementById('progress-deadcell');
     bar_dead.style.width = deadcell_num * 20 + '%';
-    bar_dead.parentElement.parentElement.setAttribute('data-text', deadcell_num == 5 ? '固定点完成' : deadcell_num + '/5');
+    bar_dead.parentElement.parentElement.setAttribute('data-text', deadcell_num == 5 ? tr('fixed_done') : deadcell_num + '/5');
 }
 function which_list() {
     if (deadcell_list.length == 5) {
@@ -827,7 +887,7 @@ function updata_matrix_increment() {
     if (deadcell_num == 5) {
         which_list();
         if (now_list == '') {
-            commonUtil.message('固定位错误,请仔细核对', 'danger');
+            commonUtil.message(tr('fixed_err'), 'danger');
         }
     } else {
         now_list = '';
@@ -955,7 +1015,7 @@ function fox_narrow() {
         if (ok) { hit_list.push(table[i]); }
     }
     if (hit_list.length == 0) {
-        commonUtil.message('这个位置不可能出现宗长', 'danger');
+        commonUtil.message(tr('no_fox_here'), 'danger');
         fox_possible_update(null);
         return;
     }
@@ -1642,7 +1702,7 @@ function push_history(snap) {
 }
 
 function undo_step() {
-    if (history_stack.length == 0) { commonUtil.message('没有可以退回的步骤', 'warning'); return; }
+    if (history_stack.length == 0) { commonUtil.message(tr('no_undo'), 'warning'); return; }
     var snap = history_stack.pop();
     var m = snap.mode;
     for (var id in snap.cells) {
@@ -1685,11 +1745,11 @@ function try_complete_fixed(extra) {
     if (extra && marks.indexOf(extra) < 0) { marks.push(extra); }
     var cands = fixed_candidates(marks);
     if (cands.length == 0) {
-        commonUtil.message('这个位置不可能是固定位', 'danger');
+        commonUtil.message(tr('not_fixed'), 'danger');
         return;
     }
     if (cands.length > 1) {
-        commonUtil.message('还有 ' + cands.length + ' 种可能，再标 1 个固定位就能确定', 'warning');
+        commonUtil.message(tr('more_cands').replace('{n}', cands.length), 'warning');
         return;
     }
     var list = pattern_map[cands[0]];
@@ -1750,21 +1810,21 @@ function box_possible(skipMiss) {
 function validate_marks() {
     if (!sword_possible(false)) {
         if (sword_num > 0) {
-            commonUtil.message('双剑不可能摆成这样：已标的格子凑不出 3×2 或 2×3 的形状', 'danger');
+            commonUtil.message(tr('sword_shape'), 'danger');
         } else if (miss_num > 0 && sword_possible(true)) {
-            commonUtil.message('空格不可能出现在这些位置：标了之后双剑就摆不下了', 'danger');
+            commonUtil.message(tr('miss_blocks_sword'), 'danger');
         } else {
-            commonUtil.message('按现在的标记，双剑已经摆不下了，请核对固定位和宝箱', 'danger');
+            commonUtil.message(tr('sword_no_fit'), 'danger');
         }
         return;
     }
     if (!box_possible(false)) {
         if (box_num > 0) {
-            commonUtil.message('宝箱不可能摆成这样：已标的格子凑不出 2×2 的形状', 'danger');
+            commonUtil.message(tr('box_shape'), 'danger');
         } else if (miss_num > 0 && box_possible(true)) {
-            commonUtil.message('空格不可能出现在这些位置：标了之后宝箱就摆不下了', 'danger');
+            commonUtil.message(tr('miss_blocks_box'), 'danger');
         } else {
-            commonUtil.message('按现在的标记，宝箱已经摆不下了，请核对固定位和双剑', 'danger');
+            commonUtil.message(tr('box_no_fit'), 'danger');
         }
     }
 }
@@ -1800,7 +1860,7 @@ function Livelistening_core(id) {
             } else {
                 try_complete_fixed(id);
             }
-        } else { commonUtil.message('固定位最多有5个', 'danger'); }
+        } else { commonUtil.message(tr('fixed_max'), 'danger'); }
     }
     else if (mode_value == 'sword') {
         if (step < 10 && sword_num < 6) {
@@ -1809,9 +1869,9 @@ function Livelistening_core(id) {
                 mode_update('box');
             }
         } else {
-            if (step == 10) { commonUtil.message('已经用完所有次数', 'danger'); }
-            else { commonUtil.message('双剑位最多有6个', 'danger'); }
-        } if (deadcell_num < 5) { commonUtil.message('建议先选固定位', 'warning'); }
+            if (step == 10) { commonUtil.message(tr('no_moves'), 'danger'); }
+            else { commonUtil.message(tr('sword_max'), 'danger'); }
+        } if (deadcell_num < 5) { commonUtil.message(tr('pick_fixed'), 'warning'); }
     }
     else if (mode_value == 'box') {
         if (step < 10 && box_num < 4) {
@@ -1820,9 +1880,9 @@ function Livelistening_core(id) {
                 mode_update('sword');
             }
         } else {
-            if (step == 10) { commonUtil.message('已经用完所有次数', 'danger'); }
-            else { commonUtil.message('宝箱位最多有4个', 'danger'); }
-        } if (deadcell_num < 5) { commonUtil.message('建议先选固定位', 'warning'); }
+            if (step == 10) { commonUtil.message(tr('no_moves'), 'danger'); }
+            else { commonUtil.message(tr('box_max'), 'danger'); }
+        } if (deadcell_num < 5) { commonUtil.message(tr('pick_fixed'), 'warning'); }
     }
     else if (mode_value == 'miss') {
         if (step < 10) {
@@ -1832,18 +1892,18 @@ function Livelistening_core(id) {
             var sword_need = sword_condition.length == 6 ? 0 : 6 - sword_num;
             var box_need = box_settled() ? 0 : 4 - box_num;
             if (10 - (step + 1) < sword_need + box_need) {
-                commonUtil.message('已标空格：剩余步数不够同时标完双剑和宝箱，会少一个', 'warning');
+                commonUtil.message(tr('miss_warn'), 'warning');
             }
-        } else { commonUtil.message('已经用完所有次数', 'danger'); }
-        if (deadcell_num < 5) { commonUtil.message('建议先选固定位', 'warning'); }
+        } else { commonUtil.message(tr('no_moves'), 'danger'); }
+        if (deadcell_num < 5) { commonUtil.message(tr('pick_fixed'), 'warning'); }
     } else if (mode_value == 'fox') {
         if (step < 10 && fox_num < 1) {
             document.getElementById(id).style.backgroundColor = "#ff00ff";
             fox_manual[id] = true;
         } else {
-            if (step == 10) { commonUtil.message('已经用完所有次数', 'danger'); }
-            else { commonUtil.message('宗长最多有1个', 'danger'); }
-        } if (deadcell_num < 5) { commonUtil.message('建议先选固定位', 'warning'); }
+            if (step == 10) { commonUtil.message(tr('no_moves'), 'danger'); }
+            else { commonUtil.message(tr('fox_max'), 'danger'); }
+        } if (deadcell_num < 5) { commonUtil.message(tr('pick_fixed'), 'warning'); }
     }
     clear_all_tip();
     speculate();
@@ -1898,7 +1958,7 @@ function pip_bind(el) {
 
 function pip_btn_sync() {
     var b = document.getElementById('pipbtn');
-    if (b) { b.textContent = documentPictureInPicture.window ? '关闭浮窗' : '浮窗'; }
+    if (b) { b.textContent = documentPictureInPicture.window ? tr('pip_close') : tr('pip_open'); }
 }
 
 function pip_close() {
@@ -1908,7 +1968,7 @@ function pip_close() {
     art_sync();
     tip_sync();
     var __pipBtn = document.getElementById('pipbtn');
-    if (__pipBtn) { __pipBtn.textContent = '浮窗'; }
+    if (__pipBtn) { __pipBtn.textContent = tr('pip_open'); }
 }
 
 function pip_toggle() {
@@ -1918,7 +1978,7 @@ function pip_toggle() {
     if (!col) { return; }
     documentPictureInPicture.requestWindow({ width: 400, height: 540 }).then(function (win) {
         var d = win.document;
-        d.title = '幻巧拼图计算器';
+        d.title = tr('app_title');
         var base = d.createElement('base');
         base.href = document.baseURI;
         d.head.appendChild(base);
@@ -1933,7 +1993,7 @@ function pip_toggle() {
         d.head.appendChild(st);
         var bar = d.createElement('div');
         bar.className = 'pip-bar';
-        bar.textContent = '幻巧拼图计算器';
+        bar.textContent = tr('app_title');
         d.body.insertBefore(bar, d.body.firstChild);
         col.querySelectorAll('[onclick]').forEach(pip_bind);
         pip_doc = d;
@@ -1946,7 +2006,7 @@ function pip_toggle() {
         win.addEventListener('pagehide', pip_close);
         pip_btn_sync();
     }).catch(function (e) {
-        commonUtil.message('画中画打开失败：' + e.name, 'danger');
+        commonUtil.message(tr('pip_fail') + e.name, 'danger');
     });
 }
 

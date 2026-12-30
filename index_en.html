@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Faux Hollows Calculator-HCN</title>
+	<link rel="shortcut icon" href="./favicon.ico">
+	<script src="./js/jquery.js"></script>
+	<link rel="stylesheet" href="./css/bootstrap.min.css">
+	<script src="./js/bootstrap.min.js"></script>
+	<link rel="stylesheet" type="text/css" href="./style.css">
+	<script src="./plugins.js"></script>
+</head>
+
+<body>
+	<nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+		<div class="container">
+			<a href="https://leejswit-hcn.github.io/foxcalculator/" class="navbar-brand"><span class="brand-full">Faux Hollows Calculator</span><span class="brand-short">Faux Hollows</span></a>
+			<div class="nav-tools">
+				<a class="langbtn" href="index.html">中文/<b>English</b></a>
+				<button type="button" id="pipbtn" hidden>Float</button>
+			</div>
+		</div>
+	</nav>
+
+	<section class="p-2 bg-black">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg g-1">
+					<div class="contsiner-fluid">
+						<div class="contsiner-fluid">
+							<div class="row">
+								<div class="col-md-3 col-lg-3" id="modespacer"></div>
+								<div id="deadcell_col" 
+									class="col-2 col-md-1 col-lg-1 border rounded-start">
+									<div class="form-check text-light text-nowrap">
+										<input type="radio" class="form-check-input" id="menuitemdeadcell"
+											name="optradio" onclick="mode_update(this.value)" value="deadcell" checked>
+										<label class="form-check-label" for="menuitemdeadcell">Blocked</label>
+									</div>
+								</div>
+								<div id="sword_col" 
+									class="col-2 col-md-1 col-lg-1 border">
+									<div class="form-check text-light text-nowrap">
+										<input type="radio" class="form-check-input" id="menuitesword" name="optradio"
+											onclick="mode_update(this.value)" value="sword">
+										<label class="form-check-label" for="menuitesword">Swords</label>
+									</div>
+								</div>
+								<div id="box_col" 
+									class="col-2 col-md-1 col-lg-1 border">
+									<div class="form-check text-light text-nowrap">
+										<input type="radio" class="form-check-input" id="menuitebox" name="optradio"
+											onclick="mode_update(this.value)" value="box">
+										<label class="form-check-label" for="menuitebox">Chest</label>
+									</div>
+								</div>
+								<div id="miss_col" 
+									class="col-2 col-md-1 col-lg-1 border">
+									<div class="form-check text-light text-nowrap">
+										<input type="radio" class="form-check-input" id="menuitemmiss" name="optradio"
+											onclick="mode_update(this.value)" value="miss">
+										<label class="form-check-label" for="menuitemmiss">Empty</label>
+									</div>
+								</div>
+								<div id="fox_col" 
+									class="col-2 col-md-1 col-lg-1 border">
+									<div class="form-check text-light text-nowrap">
+										<input type="radio" class="form-check-input" id="menuitefox" name="optradio"
+											onclick="mode_update(this.value)" value="fox">
+										<label class="form-check-label" for="menuitefox">Fox</label>
+									</div>
+								</div>
+								<div id="clear_col" 
+									class="col-2 col-md-1 col-lg-1 border rounded-end">
+									<button type="button" id="undobtn" class="btn" onclick="undo_step()">Undo</button>
+								</div>
+							</div>
+						</div>
+						<div class="container-fluid text-nowrap p-2">
+							<div class="row">
+								<div class="col-1 col-sm-1 col-md-2 col-lg-1" id="progspacer1"></div>
+								<div class="col-3">
+									<div class="progress">
+										<div id="progress-deadcell" class="progress-bar bg-warning active"
+											role="progressbar" style="width: 0%">
+										</div>
+									</div>
+								</div>
+								<div class="col-1" id="progspacer2"></div>
+								<div class="col-6 col-sm-6 col-md-4 col-lg-6">
+									<div class="progress">
+										<div id="progress-step" class="progress-bar active" role="progressbar"
+											style="width: 0%">
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="container-fluid text-nowrap" id="wrpper">
+							<div style="height: 15.83333%; width: 100%;" class="col-">
+								<button id="11"
+									style="background-color: black; border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="12"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="13"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="14"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="15"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="16"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+							</div>
+							<div style="height: 15.83333%; width: 100%;" class="col-">
+								<button id="21"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="22"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="23"
+									style="background-color: black;border-color: black;"
+									class="btn " onclick=Livelistening(id)></button>
+								<button id="24"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="25"
+									style="background-color: black;border-color: black;"
+									class="btn " onclick=Livelistening(id)></button>
+								<button id="26"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+							</div>
+							<div style="height: 15.83333%; width: 100%;" class="col-">
+								<button id="31"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="32"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="33"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="34"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="35"
+									style="background-color: black;border-color: black;"
+									class="btn " onclick=Livelistening(id)></button>
+								<button id="36"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+							</div>
+							<div style="height: 15.83333%; width: 100%;" class="col-">
+								<button id="41"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="42"
+									style="background-color: black;border-color: black;"
+									class="btn " onclick=Livelistening(id)></button>
+								<button id="43"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="44"
+									style="background-color: black;border-color: black;"
+									class="btn " onclick=Livelistening(id)></button>
+								<button id="45"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="46"
+									style="background-color: black;border-color: black;"
+									class="btn " onclick=Livelistening(id)></button>
+							</div>
+							<div style="height: 15.83333%; width: 100%;" class="col-">
+								<button id="51"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="52"
+									style="background-color: black;border-color: black;"
+									class="btn " onclick=Livelistening(id)></button>
+								<button id="53"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="54"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="55"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="56"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+							</div>
+							<div style="height: 15.83333%; width: 100%;" class="col-">
+								<button id="61"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="62"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="63"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="64"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="65"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+								<button id="66"
+									style="background-color: black;border-color: black;"
+									class="btn" onclick=Livelistening(id)></button>
+							</div>
+						</div>
+						<div class="container-fluid text-nowrap">
+							<div class="row">
+								<div class="col-9" id="resetspacer"></div>
+								<div class="col-1" id="resetwrap">
+									<button class="btn btn-success" id="resetbtn" onclick=reset()>Reset</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="col-lg p-2">
+					<div class="container">
+						<div class="card help">
+							<div class="card-body">
+								<div class="help-head">
+									<h5 class="card-title">How to Use</h5>
+									<a class="help-wiki" href="https://ffxiv.consolegameswiki.com/wiki/Faux_Hollows" target="_blank" rel="noopener">Faux Hollows guide</a>
+								</div>
+								<h6 class="help-h">Legend</h6>
+								<ul class="legend">
+									<li><i class="sw sw-y"></i><b>Green ring</b><span>Recommended panel (most common in the data, least likely to be empty)</span></li>
+									<li><i class="sw sw-b"></i><b>Blue ring</b><span>Where the Dual Swords can be</span></li>
+									<li><i class="sw sw-p"></i><b>Pink ring</b><span>Where the Treasure Chest can be</span></li>
+									<li><i class="sw sw-v"></i><b>Pink-blue ring</b><span>Where either the swords or the chest can be</span></li>
+									<li><i class="sw sw-f"></i><b>Fox panel</b><span>Where the fox can be (when you have seen one)</span></li>
+									<li><i class="sw sw-x"></i><b>Empty / Fox</b><span>Can only be empty or the fox, not worth gambling on</span></li>
+								</ul>
+								<h6 class="help-h">Picking Strategy</h6>
+								<p class="help-lead">To avoid wasting attempts on empty panels, turn the green-ring panels first.</p>
+								<ol class="steps">
+									<li>Mark the blocked panels first</li>
+									<li>Turn the green-ring panels in the game</li>
+									<li>When you uncover part of an illustration, pick the matching type here (Swords / Chest / Empty) and mark it</li>
+									<li>Once the swords and the chest are both marked, the fox panels are where the fox can be</li>
+									<li>In the first round always go for the swords; if the fox shows up, gamble on the fox first, otherwise take the chest</li>
+									<li>In the second round you can skip the swords and save your attempts for the chest and the fox. If the fox does not show up, take the safe reward (swords + chest) and call it a day</li>
+								</ol>
+								<p class="note"><b>About the fox</b>The fox (Faux Commander) does not appear at random — it is <strong>pseudo-random</strong>:<br />each pattern has only a limited set of panels where it can appear, and they can be <strong>enumerated</strong> into a table.<br />The fox results in this tool come from that table.<br />Note: working out the position does not mean the fox will actually appear this round.<br /><span class="src">Data source: 绝杀宗长 Faux Hollows Foxes, by 静坐听风语</span></p>
+								<div class="meta">
+									<p><b>Feedback</b><a class="btn" href="https://github.com/LeeJSwit-HCN/foxcalculator/issues/new/choose" target="_blank" rel="noopener">Open an issue on GitHub</a></p>
+								</div>
+								<div class="links">
+									<a class="btn" href="https://docs.qq.com/sheet/DS3dSWnlEdWZxWFls?tab=BB08J3" target="_blank" rel="noopener">Original spreadsheet</a>
+									<a class="btn" href="https://www.bilibili.com/video/BV1FEWCzYEps/" target="_blank" rel="noopener">Bilibili tutorial (not mine)</a>
+									<a class="btn" href="https://github.com/LeeJSwit-HCN/foxcalculator" target="_blank" rel="noopener">Source code</a>
+								</div>
+							</div>
+							<div class="card-body foot">
+								<span>Total visits:</span>
+								<img src="https://www.easycounter.com/counter.php?leejswit" border="0" alt="Web Counter">
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+</html>
+
