@@ -677,13 +677,13 @@ section.p-2 {
 }
 
 .sw-f {
-	background-image: url(img/fox.png);
+	background-image: url(img/fox.webp);
 	background-size: cover;
 	background-position: center;
 }
 
 .sw-x {
-	background-image: url(img/foxempty.png);
+	background-image: url(img/foxempty.webp);
 	background-size: cover;
 	background-position: center;
 }

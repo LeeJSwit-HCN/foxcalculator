@@ -1248,7 +1248,7 @@ function art_apply(kind, ids) {
     for (i = 0; i < order.length; i++) {
         var el = document.getElementById(order[i].id);
         el.classList.remove('noanim');
-        el.style.setProperty('--art', 'url(img/' + prefix + order[i].idx + '.png)');
+        el.style.setProperty('--art', 'url(img/' + prefix + order[i].idx + '.webp)');
         el.style.setProperty('--d', (i * 40) + 'ms');
         el.classList.add('art');
         art_cells[kind].push(order[i].id);
@@ -1270,7 +1270,7 @@ function art_sync() {
             var tint = 'transparent';
             if (st == 'sword' && !sword_done) { tint = 'rgba(159,197,232,.55)'; }
             else if (st == 'box' && !box_done) { tint = 'rgba(234,153,153,.55)'; }
-            var t = 'url(img/' + tile + '.png)';
+            var t = 'url(img/' + tile + '.webp)';
             if (el.style.getPropertyValue('--tile') != t) { el.style.setProperty('--tile', t); }
             if (el.style.getPropertyValue('--tint') != tint) { el.style.setProperty('--tint', tint); }
             var is_fox = st == 'fox';
@@ -1848,7 +1848,7 @@ function Livelistening_core(id) {
     clear_all_tip();
     speculate();
 }
-['stone', 'cover', 'empty', 'fox', 'foxempty', 'box1', 'box2', 'box3', 'box4', 'sh1', 'sh2', 'sh3', 'sh4', 'sh5', 'sh6', 'sv1', 'sv2', 'sv3', 'sv4', 'sv5', 'sv6'].forEach(function (n) { new Image().src = 'img/' + n + '.png'; });
+['stone', 'cover', 'empty', 'fox', 'foxempty', 'box1', 'box2', 'box3', 'box4', 'sh1', 'sh2', 'sh3', 'sh4', 'sh5', 'sh6', 'sv1', 'sv2', 'sv3', 'sv4', 'sv5', 'sv6'].forEach(function (n) { new Image().src = 'img/' + n + '.webp'; });
 document.addEventListener('DOMContentLoaded', function () {
     art_sync();
     mode_update('deadcell');
