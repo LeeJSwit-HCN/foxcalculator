@@ -27,7 +27,7 @@ var I18N = {
         miss_warn: '已标空格：剩余步数不够同时标完双剑和宝箱，会少一个',
         pip_open: '浮窗',
         pip_close: '关闭浮窗',
-        app_title: '幻巧拼图计算器',
+        app_title: '幻巧拼图小工具',
         pip_fail: '画中画打开失败：'
     },
     en: {
